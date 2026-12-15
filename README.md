@@ -197,7 +197,7 @@ about broader themes.
 
 The project has two main phases.
 
-![GraphRAG architecture: indexing phase and query phase](graphrag_architecture.png)
+![GraphRAG architecture: indexing phase and query phase](graphrag_architecture_new.jpg)
 
 *Indexing builds three resources (a chunk vector index, a knowledge graph
 and community summaries); the query phase uses them through local or
