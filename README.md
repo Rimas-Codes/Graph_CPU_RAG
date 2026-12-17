@@ -222,37 +222,6 @@ graph stores entities and their relationships.
 
 The query phase uses the completed knowledge base to answer a question.
 
-``` text
-User question
-      |
-      v
-Mode selection:  local | global | auto
-(auto = keyword rule that picks local or global)
-      |
-      +-----------------------------+
-      |                             |
-      v                             v
- LOCAL SEARCH                  GLOBAL SEARCH
-      |                             |
-Find entity seeds             Rank communities
-(vector + literal match)      (summary embeddings, top 5)
-      |                             |
-Expand k hops, collect        Map: LLM extracts scored
-graph facts                   points per community
-      |                             |
-Rank passages                 Reduce: keep top points
-(graph score + FAISS)         (falls back to local if empty)
-      |                             |
-      +--------------+--------------+
-                     |
-                     v
-           LLM answer generation
-                     |
-                     v
-        Final answer with citations
-        (local: [1], [2]; global: [C1], [C3])
-```
-
 <p align="center">
   <img src="Query_phase.png"
        alt="The Query Phase Uses Pipeline"
