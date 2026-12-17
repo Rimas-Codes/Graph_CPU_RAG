@@ -208,45 +208,6 @@ global search. Auto mode is a router that picks one of the two.*
 The indexing phase processes the PDF collection and builds the knowledge
 base. It is run when `build_graph_kb()` is called.
 
-``` text
-PDF folder
-   |
-   v
-PDF discovery and text extraction
-   |
-   v
-Text chunking
-   |
-   +------------------------------+
-   |                              |
-   v                              v
-Chunk embeddings             Extraction units (3 chunks)
-   |                              |
-   v                              v
-FAISS chunk index          LLM entity/relation extraction
-   |                       (cached in triples.jsonl)
-   |                              |
-   |                              v
-   |                       Entity resolution
-   |                              |
-   |                              v
-   |                       Knowledge graph (NetworkX)
-   |                              |
-   |                              v
-   |                       Louvain communities
-   |                              |
-   |                              v
-   |                       Community summaries (LLM, cached)
-   |                              |
-   |                              v
-   |                       Entity-name and summary embeddings
-   |                              |
-   +--------------+---------------+
-                  |
-                  v
-     GraphRAG knowledge base (in memory)
-   chunk index + graph + entity index + summaries
-```
 <p align="center">
   <img src="Indexing_phase.png"
        alt="GraphRAG Knowledge Base Construction Pipeline"
@@ -291,6 +252,12 @@ Rank passages                 Reduce: keep top points
         Final answer with citations
         (local: [1], [2]; global: [C1], [C3])
 ```
+
+<p align="center">
+  <img src="Query_phase.png"
+       alt="The Query Phase Uses Pipeline"
+       width="400">
+</p>
 
 The automatic mode is a routing rule rather than a separate retrieval
 algorithm. It selects either the local or global pipeline.
