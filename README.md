@@ -247,6 +247,7 @@ FAISS chunk index          LLM entity/relation extraction
      GraphRAG knowledge base (in memory)
    chunk index + graph + entity index + summaries
 ```
+![GraphRAG Knowledge Base Construction Pipeline](Indexing_phase)
 
 The vector index and the graph are complementary structures. The vector
 index stores searchable representations of document chunks, while the
